@@ -1,13 +1,17 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()  # Load environment variables from .env file
+
 import splunklib.client as client
 import splunklib.results as results
 from splunklib.results import JSONResultsReader
 
 service = client.connect(
-    host="localhost",
-    port=8089,
-    username="",
-    password="",
-    scheme="https"
+    host=os.getenv("SPLUNK_HOST"),
+    port=os.getenv("SPLUNK_PORT"),
+    username=os.getenv("SPLUNK_USER_NAME"),
+    password=os.getenv("SPLUNK_PASSWORD"),
+    scheme=os.getenv("SPLUNK_SCHEME")
 )
 
 print("Connected to Splunk Service: ", service.username)

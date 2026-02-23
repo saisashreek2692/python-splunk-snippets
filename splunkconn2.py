@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()  # Load environment variables from .env file
+
 import requests # type: ignore
 import xml.etree.ElementTree as ET
 from urllib3.exceptions import InsecureRequestWarning # type: ignore
@@ -6,11 +10,11 @@ requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 import splunklib.client as client
 
 service = client.connect(
-    host="localhost",
-    port=8089,
-    username="",
-    password="",
-    scheme="https"
+    host=os.getenv("SPLUNK_HOST"),
+    port=os.getenv("SPLUNK_PORT"),
+    username=os.getenv("SPLUNK_USER_NAME"),
+    password=os.getenv("SPLUNK_PASSWORD"),
+    scheme=os.getenv("SPLUNK_SCHEME")
 )
 
 auth_url = f"{service.host}:{service.port}/services/auth/login"

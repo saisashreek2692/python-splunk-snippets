@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()  # Load environment variables from .env file
+
 import requests
 import xml.etree.ElementTree as ET
 import time
@@ -11,9 +15,9 @@ requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 # ===============================
 # Configuration
 # ===============================
-SPLUNK_HOST = "https://localhost:8089"  # Replace with your Splunk host
-USERNAME = ""
-PASSWORD = ""
+SPLUNK_HOST = os.getenv("SPLUNK_HOST")  # Replace with your Splunk host
+USERNAME = os.getenv("SPLUNK_USER_NAME")
+PASSWORD = os.getenv("SPLUNK_PASSWORD")
 
 # ===============================
 # Step 1: Login and get session key (XML)
